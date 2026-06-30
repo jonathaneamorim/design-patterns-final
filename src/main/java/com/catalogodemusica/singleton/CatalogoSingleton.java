@@ -26,4 +26,10 @@ public class CatalogoSingleton {
         return musicas;
     }
 
+    public Musica buscarPorId(int id){
+        return musicas.stream()
+                .filter(m -> m.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
 }

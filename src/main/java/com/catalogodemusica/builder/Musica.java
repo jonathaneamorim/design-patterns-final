@@ -5,7 +5,7 @@ import lombok.*;
 @Getter
 @Setter
 @Builder
-@NoArgsConstructor
+@ToString
 @AllArgsConstructor
 public class Musica {
     private int id;

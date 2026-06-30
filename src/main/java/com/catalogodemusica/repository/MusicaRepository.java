@@ -17,6 +17,19 @@ public class MusicaRepository {
         return catalogo.getMusicas();
     }
 
+    public Musica buscarPorId(int id){
+        return catalogo.buscarPorId(id);
+    }
+
+    public void atualizar(Musica musicaAtualizada){
+        List<Musica> musicas = catalogo.getMusicas();
+        for (int i = 0; i < musicas.size(); i++) {
+            if (musicas.get(i).getId() == musicaAtualizada.getId()) {
+                musicas.set(i, musicaAtualizada);
+                return;
+            }
+        }
+    }
 
     public void remover(Musica musica){
         catalogo.getMusicas().remove(musica);

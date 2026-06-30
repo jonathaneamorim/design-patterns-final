@@ -2,24 +2,33 @@ package com.catalogodemusica.CatalogoFacade;
 
 import com.catalogodemusica.builder.Musica;
 import com.catalogodemusica.repository.MusicaRepository;
+import com.catalogodemusica.template.AtualizacaoMusica;
+import com.catalogodemusica.template.CadastroMusica;
+import com.catalogodemusica.template.ExclusaoMusica;
 
 import java.util.List;
 
 public class CatalogoFacade {
 
-    private MusicaRepository repository =
-            new MusicaRepository();
+    private final MusicaRepository repository = new MusicaRepository();
 
     public void cadastrar(Musica musica){
-        repository.salvar(musica);
+        new CadastroMusica(repository, musica).executar();
+    }
+
+    public void atualizar(Musica musica){
+        new AtualizacaoMusica(repository, musica).executar();
+    }
+
+    public void excluir(Musica musica){
+        new ExclusaoMusica(repository, musica).executar();
     }
 
     public List<Musica> listar(){
         return repository.listar();
     }
 
-    public void excluir(Musica musica){
-        repository.remover(musica);
+    public Musica buscarPorId(int id){
+        return repository.buscarPorId(id);
     }
-
 }
